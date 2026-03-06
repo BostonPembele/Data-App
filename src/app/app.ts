@@ -9,11 +9,13 @@ import { DataService } from './services/data-service';
   styleUrl: './app.css'
 })
 export class App implements OnInit{
+  // created objects to be displayed in the html
   students:any[] = [];
   weather:any[] = [];
   temperature:string = "";
   constructor(private dataService:DataService){ }
 
+  // called the ngOnInit method after inputs have been initialized
   ngOnInit(): void {
     this.dataService.GetStudentData().subscribe(
       (data)=>{
